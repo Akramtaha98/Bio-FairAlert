@@ -103,8 +103,59 @@ def tab_fixedcap(res, out):
            " & Own rule & Fixed capacity & Own rule & Fixed capacity \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
     open(f"{out}/tab_oulad_fixedcap.tex", "w").write(tex)
 
+def tab_tiebreak(res, out):
+    """Fixed-capacity tie-break sensitivity (tiebreak_fixedcap.py): primary seed, point estimates."""
+    import pandas as pd
+    p = f"{res}/oulad_tiebreak/tiebreak_fixedcap.csv"
+    if not os.path.exists(p):
+        return
+    d = pd.read_csv(p)
+    rows = [("threshold_eo[gender]", "gender", "Threshold optimisation (gender)", "Gender"),
+            ("expgrad_eo[gender]", "gender", "Exponentiated gradient (gender)", "Gender"),
+            ("threshold_eo[imd_band]", "imd_band", "Threshold optimisation (IMD)", "IMD"),
+            ("expgrad_eo[imd_band]", "imd_band", "Exponentiated gradient (IMD)", "IMD")]
+    s = ["\\begin{table}[t]", "\\centering\\small",
+         "\\caption{Tie-break sensitivity of the fixed-capacity comparison (OULAD, held-out 2014J, primary seed). Every method flags its top $k$ test rows (student--course enrolments) by its own score ($k$ = rows flagged by the baseline: 3,200 at day 25, 3,061 at day 50). Post-processed scores are discrete, so many rows tie at the cutoff score. Change in the targeted EO difference against the baseline (point estimates): row order = ties broken by row index, as in Table~\\ref{tab:oulad_fixedcap}; random = median and range over 1,000 random tie-break draws applied to every method.}",
+         "\\label{tab:oulad_tiebreak}", "\\resizebox{\\textwidth}{!}{\\begin{tabular}{llcccc}", "\\toprule",
+         "Day & Method (target) & EO of & Tied at cutoff / in budget & Row order & Random tie-break: median [range] \\\\", "\\midrule"]
+    for ck in (25, 50):
+        for m, g, name, gl in rows:
+            r = d[(d.cutoff == ck) & (d.method == m) & (d.grouping == g)].iloc[0]
+            b = d[(d.cutoff == ck) & (d.method == "baseline") & (d.grouping == g)].iloc[0]
+            row_delta = r.eo_original_tiebreak - b.eo_original_tiebreak
+            s.append(f"{ck} & {name} & {gl} & {int(r.n_tied_at_cutoff):,} / {int(r.n_tied_selected):,} & {sg(row_delta)} & {sg(r.delta_median)} [{sg(r.delta_min)}, {sg(r.delta_max)}] \\\\")
+        if ck == 25:
+            s.append("\\midrule")
+    s += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    open(f"{out}/tab_oulad_tiebreak.tex", "w").write("\n".join(s) + "\n")
+
+
+def tab_fixedcap_seeds(res, out):
+    """Per-seed change in the targeted EO difference: own decision rule vs equal alert budget (rows / students)."""
+    d = pd.read_csv(f"{res}/oulad_fixedcap_seeds/fixedcap_seeds.csv")
+    d["m"] = d.method.str.extract(r"^(\w+)")[0]
+    names = {"reweigh": "Reweighing", "expgrad_eo": "Exponentiated gradient", "threshold_eo": "Threshold optimisation"}
+    L = []
+    for ck in (25, 50):
+        for tgt, lab in (("gender", "gender"), ("imd_band", "IMD")):
+            for m in ("reweigh", "expgrad_eo", "threshold_eo"):
+                g = d[(d.cutoff == ck) & (d.m == m) & (d.target == tgt)].sort_values("seed")
+                if g.empty: continue
+                cells = " & ".join(f"{sg(o)} / {sg(f)}" for o, f in zip(g.d_own, g.d_fixed_randmed))
+                nar = lambda s: int((s < 0).sum())
+                L.append(f"{ck} & {names[m]} ({lab}) & {cells} & {nar(g.d_own)} / {nar(g.d_fixed_randmed)} / {nar(g.d_fixed_student_randmed)} \\\\")
+        if ck == 25: L.append("\\midrule")
+    t = ("\\begin{table}[t]\n\\centering\\small\n\\caption{Equal alert budget across retraining seeds (OULAD, held-out 2014J). Change in the targeted equalized-odds (EO) difference "
+         "against the baseline of the same seed (positive = wider), written own rule / equal capacity: ``own rule'' uses each method's decision rule; ``equal capacity'' flags the top $k$ test rows by the method's own score, "
+         "$k$ = rows flagged by the same-seed baseline, with the median over 200 random tie-break draws. Last column: number of seeds (of 5) in which the gap narrowed under the own rule / equal capacity (rows) / equal capacity "
+         "with students counted once (budget = students flagged by the baseline; score = highest enrolment score). Point estimates, no bootstrap interval.}\n\\label{tab:oulad_fixedcap_seeds}\n"
+         "\\resizebox{\\textwidth}{!}{\\begin{tabular}{llccccc c}\n\\toprule\nDay & Method (target) & Seed 42 & Seed 43 & Seed 44 & Seed 45 & Seed 46 & Narrowed (of 5) \\\\\n\\midrule\n"
+         + "\n".join(L) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
+    open(f"{out}/tab_oulad_fixedcap_seeds.tex", "w").write(t)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--res", default="../results"); ap.add_argument("--out", default="../../writing/tables")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    d = tab_imd_groups(a.res, a.out); tab_seeds(a.res, a.out); tab_checks(a.res, a.out); tab_fixedcap(a.res, a.out)
+    d = tab_imd_groups(a.res, a.out); tab_seeds(a.res, a.out); tab_checks(a.res, a.out); tab_fixedcap(a.res, a.out); tab_tiebreak(a.res, a.out); tab_fixedcap_seeds(a.res, a.out)
     print(d)

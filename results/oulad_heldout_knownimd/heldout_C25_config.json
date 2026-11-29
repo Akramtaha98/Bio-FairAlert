@@ -1,0 +1,15 @@
+{
+  "cutoff": 25,
+  "n_train": 10213,
+  "n_val": 5742,
+  "n_test": 8870,
+  "train_pres": "2013B,2013J",
+  "val_pres": "2014B",
+  "test_pres": "2014J",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "B": 5000
+}

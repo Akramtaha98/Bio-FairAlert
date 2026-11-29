@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering\small
+\caption{OULAD held-out presentation (train 2013B+2013J; validation 2014B; test 2014J; frozen protocol, single run). Baseline fairness of the validation-tuned LightGBM on the primary seed. DIR = disparate-impact ratio; gaps are max minus min across groups.}
+\label{tab:oulad_heldout}
+\begin{tabular}{lcccc}
+\toprule
+Grouping & DIR & TPR gap & FPR gap & EO diff. \\
+\midrule
+\multicolumn{5}{l}{\emph{Day 25: train 10,574, val. 5,956, test 9,237}} \\
+\multicolumn{5}{l}{\quad macro-F1 0.631$\pm$0.001, AUROC 0.684$\pm$0.003 (5 seeds)} \\
+Gender & 0.987 & 0.031 & 0.048 & 0.048 \\
+Disability & 0.782 & 0.116 & 0.051 & 0.116 \\
+IMD band & 0.276 & 0.471 & 0.423 & 0.471 \\
+Age band & 0.522 & 0.200 & 0.205 & 0.205 \\
+Gender$\times$disab. & 0.736 & 0.143 & 0.109 & 0.143 \\
+Gender$\times$IMD$<$30\% & 0.312 & 0.406 & 0.343 & 0.406 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Day 50: train 10,241, val. 5,755, test 8,977}} \\
+\multicolumn{5}{l}{\quad macro-F1 0.663$\pm$0.003, AUROC 0.728$\pm$0.003 (5 seeds)} \\
+Gender & 0.847 & 0.030 & 0.133 & 0.133 \\
+Disability & 0.746 & 0.082 & 0.063 & 0.082 \\
+IMD band & 0.311 & 0.307 & 0.270 & 0.307 \\
+Age band & 0.590 & 0.102 & 0.134 & 0.134 \\
+Gender$\times$disab. & 0.675 & 0.128 & 0.160 & 0.160 \\
+Gender$\times$IMD$<$30\% & 0.315 & 0.291 & 0.285 & 0.291 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

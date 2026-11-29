@@ -12,9 +12,18 @@ def load_raw():
     courses = pd.read_csv(f"{DATA_DIR}/courses.csv")
     return si, sr, sa, asm, courses
 
+# Eligibility at the prediction day: a student is in the population only if registered on or before the checkpoint
+# (date_registration <= cutoff_day; enrolments with no recorded registration date are excluded because registration by the
+# checkpoint cannot be verified) and not formally withdrawn by it. Set OULAD_REQUIRE_REGISTRATION=0 to reproduce the
+# earlier archived runs, which applied only the withdrawal rule.
+import os
+REQUIRE_REGISTRATION = os.environ.get("OULAD_REQUIRE_REGISTRATION", "1") != "0"
+
 def build_cohort(si, sr, cutoff_day=CUTOFF_DAY):
     key = ["code_module", "code_presentation", "id_student"]
     df = si.merge(sr, on=key, how="left")
+    if REQUIRE_REGISTRATION:
+        df = df[df["date_registration"].notna() & (df["date_registration"] <= cutoff_day)]
     # keep only students who had NOT already (formally) withdrawn by the cutoff day
     # i.e. this is the population for whom an early-warning intervention is still meaningful
     active_mask = df["date_unregistration"].isna() | (df["date_unregistration"] > cutoff_day)

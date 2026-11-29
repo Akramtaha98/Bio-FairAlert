@@ -1,0 +1,14 @@
+{
+  "cutoffs": "50",
+  "seed": 42,
+  "seeds": 5,
+  "draws": 200,
+  "out": "/sessions/rcw-0183m4zgmofgat4pmmjfp7mo/run_out/fixedcap_seeds_d50",
+  "k": 12,
+  "eg_iter": 30,
+  "inproc": 1,
+  "cv_thr": 0,
+  "train_pres": "2013B,2013J",
+  "val_pres": "2014B",
+  "test_pres": "2014J"
+}

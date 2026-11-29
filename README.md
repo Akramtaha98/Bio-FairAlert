@@ -46,6 +46,20 @@ All intervals below are 95% student-level bootstrap or Nadeau-Bengio corrected i
 6. **Stacking and the MI filter are not reliable gains.** A stack never significantly beat its best single learner at a fixed threshold, and was significantly worse on OULAD at every checkpoint; the MI filter lowered UCI-697 macro-F1 by 0.004 to 0.027.
 7. **Explanations are stable.** Global SHAP rankings were stable under resampling and passed a median-replacement deletion test; they describe learned association, not causes.
 
+## Reproduce the fixed-capacity headline result
+
+    pip install -r requirements.txt
+    OULAD_DATA_DIR=/path/to/oulad bash reproduce_headline.sh          # 5 seeds, ~15-25 min on 4 CPU cores
+    OULAD_DATA_DIR=/path/to/oulad bash reproduce_headline.sh quick    # smoke test: 1 seed
+
+`OULAD_DATA_DIR` must hold the public OULAD files `studentInfo.csv`, `studentRegistration.csv`, `studentAssessment.csv`,
+`assessments.csv` and `courses.csv` (the full download from https://analyse.kmi.open.ac.uk/open_dataset also contains the VLE click files, which these scripts do not read).
+`src/features.py` builds the feature table used by `oulad_audit.py`; `src/config.py` holds all paths. The script runs the tie-break
+analysis (`tiebreak_fixedcap.py`) and the five-seed analysis with students counted once (`fixedcap_seeds.py`) and prints the day-50
+gender-targeted threshold-optimisation comparison (own rule vs equal alert capacity). Tables are built by `src/make_tables_review4.py`.
+Tested library versions: Python 3.10 with scikit-learn 1.7.2, LightGBM 4.7.0, Fairlearn 0.14.0 (five-seed analysis); Python 3.13 with
+scikit-learn 1.9.1, LightGBM 4.7.0, Fairlearn 0.15.0 (tie-break analysis). Seed-42 estimates agree to three decimals.
+
 ## Limitations
 
 - UCI-697 has no dates, so its checkpoints are retrospective information sets; a timing-sensitivity rerun (`results/uci697_notiming/`) shows the cell finding is not an artefact of two fields with undocumented recording time.

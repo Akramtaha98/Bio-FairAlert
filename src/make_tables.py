@@ -313,13 +313,15 @@ if __name__ == "__main__":
     ap.add_argument("--data", default="../data/uci697/data.csv")
     ap.add_argument("--out", default="../../writing/tables")
     ap.add_argument("--figdir", default="../../writing/figures")
+    ap.add_argument("--legacy", action="store_true", help="also write superseded tables (tab_uci_fair, tab_uci_timing); not used by the manuscript")
     ap.add_argument("--res_nt", default=None, help="results folder of the timing-sensitivity run (optional)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     tab_main(a.res, a.out)
     tab_tests(a.res, a.out)
     tab_ksweep(a.res, a.out)
-    tab_fair(a.res, a.out)
+    if a.legacy:
+        tab_fair(a.res, a.out)
     # tab_side / tab_cells (older versions) superseded by reanalysis_uci697.py (tab_uci_multi, tab_uci_cells)
     tab_inter(a.res, a.out)
     tab_explain(a.res, a.out)
@@ -327,5 +329,5 @@ if __name__ == "__main__":
     if os.path.exists(f"{a.res}/reanalysis_criteria.csv"):
         os.makedirs(a.figdir, exist_ok=True)
         fig_tradeoff(a.res, a.figdir)
-    if a.res_nt and os.path.exists(f"{a.res_nt}/reanalysis_criteria_notiming.csv"):
+    if a.legacy and a.res_nt and os.path.exists(f"{a.res_nt}/reanalysis_criteria_notiming.csv"):
         tab_timing(a.res, a.res_nt, a.out)

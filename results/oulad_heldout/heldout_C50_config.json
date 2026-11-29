@@ -1,8 +1,8 @@
 {
   "cutoff": 50,
-  "n_train": 10242,
-  "n_val": 5759,
-  "n_test": 8980,
+  "n_train": 10241,
+  "n_val": 5755,
+  "n_test": 8977,
   "train_pres": "2013B,2013J",
   "val_pres": "2014B",
   "test_pres": "2014J",

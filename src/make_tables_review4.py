@@ -50,13 +50,6 @@ def tab_seeds(res, out):
                 cells += [f"{v[:, 0].min():+.3f} to {v[:, 0].max():+.3f}", f"{npos}/5; {nsig}/5"]
             rows.append(f"{nm[fam]} & " + " & ".join(cells) + " \\\\")
         rows.append("\\addlinespace")
-    rows.append("\\multicolumn{5}{l}{\\emph{Holm-adverse side effects of the primary seed}} \\\\")
-    for lab, ck, m, g, me in [("Exp.\\ gradient (disability) $\\to$ age-band FPR gap", "C25", "expgrad_eo[disability]", "age_band", "fpr_gap"),
-                              ("Reweighing (gender$\\times$disab.) $\\to$ gender$\\times$IMD FPR gap", "C50", "reweigh[gd]", "gi", "fpr_gap")]:
-        cells = ["", ""] if ck == "C50" else []
-        v = seed_deltas(res, ck, m, g, me)
-        txt = [f"{v[:, 0].min():+.3f} to {v[:, 0].max():+.3f}", f"{int((v[:, 0] > 0).sum())}/5; {int(((v[:, 1] > 0) | (v[:, 2] < 0)).sum())}/5"]
-        rows.append(f"{lab} & " + (" & ".join(txt + ["", ""]) if ck == "C25" else " & ".join(["", ""] + txt)) + " \\\\")
     tex = ("\\begin{table}[t]\n\\centering\\small\n\\caption{OULAD held-out presentation: variation of selected contrasts over five retraining seeds (42--46) with the same data split. "
            "For each, the range of the paired change against the baseline (EO difference; lower is better), the number of seeds with an increase, and the number of seeds whose own 95\\% bootstrap interval excludes zero. "
            "Seed ranges show training variability only; they are not confidence intervals.}\n\\label{tab:oulad_seeds}\n"
@@ -98,7 +91,7 @@ def tab_fixedcap(res, out):
             rows.append(f"{nm[fam]}, {tl} & " + " & ".join(c) + " \\\\")
         rows.append("\\addlinespace")
     tex = ("\\begin{table}[t]\n\\centering\\tiny\n\\caption{OULAD held-out presentation: change in the targeted EO difference [95\\% bootstrap interval] under the method's own decision rule and when every method is "
-           "restricted to flag as many students as the baseline (each method flags its top-$k$ students by its own score, $k$ = number flagged by the baseline).}\n\\label{tab:oulad_fixedcap}\n"
+           "restricted to flag as many enrolments (student--course alerts) as the baseline (each method flags its top-$k$ rows by its own score, $k$ = rows flagged by the baseline).}\n\\label{tab:oulad_fixedcap}\n"
            "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lcccc}\n\\toprule\n & \\multicolumn{2}{c}{Day 25} & \\multicolumn{2}{c}{Day 50} \\\\\n"
            " & Own rule & Fixed capacity & Own rule & Fixed capacity \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
     open(f"{out}/tab_oulad_fixedcap.tex", "w").write(tex)
@@ -114,8 +107,9 @@ def tab_tiebreak(res, out):
             ("expgrad_eo[gender]", "gender", "Exponentiated gradient (gender)", "Gender"),
             ("threshold_eo[imd_band]", "imd_band", "Threshold optimisation (IMD)", "IMD"),
             ("expgrad_eo[imd_band]", "imd_band", "Exponentiated gradient (IMD)", "IMD")]
+    k25 = int(d[(d.cutoff == 25) & (d.method == "baseline")].k.iloc[0]); k50 = int(d[(d.cutoff == 50) & (d.method == "baseline")].k.iloc[0])
     s = ["\\begin{table}[t]", "\\centering\\small",
-         "\\caption{Tie-break sensitivity of the fixed-capacity comparison (OULAD, held-out 2014J, primary seed). Every method flags its top $k$ test rows (student--course enrolments) by its own score ($k$ = rows flagged by the baseline: 3,200 at day 25, 3,061 at day 50). Post-processed scores are discrete, so many rows tie at the cutoff score. Change in the targeted EO difference against the baseline (point estimates): row order = ties broken by row index, as in Table~\\ref{tab:oulad_fixedcap}; random = median and range over 1,000 random tie-break draws applied to every method.}",
+         f"\\caption{{Tie-break sensitivity of the fixed-capacity comparison (OULAD, held-out 2014J, primary seed). Every method flags its top $k$ test rows (student--course enrolments) by its own score ($k$ = rows flagged by the baseline: {k25:,} at day 25, {k50:,} at day 50). Post-processed scores are discrete, so many rows tie at the cutoff score. Change in the targeted EO difference against the baseline (point estimates): row order = ties broken by row index, as in Table~\\ref{{tab:oulad_fixedcap}}; random = median and range over 1,000 random tie-break draws applied to every method.}}",
          "\\label{tab:oulad_tiebreak}", "\\resizebox{\\textwidth}{!}{\\begin{tabular}{llcccc}", "\\toprule",
          "Day & Method (target) & EO of & Tied at cutoff / in budget & Row order & Random tie-break: median [range] \\\\", "\\midrule"]
     for ck in (25, 50):

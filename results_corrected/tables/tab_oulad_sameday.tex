@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\tiny
+\caption{Random-split cross-validation against the held-out presentation at the same prediction day, with the same binary outcome, features, MI top-12 LightGBM, and a macro-F1-maximising decision threshold tuned on a disjoint calibration or validation split. CV: $5\times5$ student-grouped folds over all presentations; held-out: train 2013B+2013J, tune 2014B, test 2014J (primary seed). Intervals are conditional student-bootstrap intervals. The designs also differ in training-set size and cohort mix, so the difference is not attributable to presentation shift alone.}
+\label{tab:sameday}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Day 25} & \multicolumn{2}{c}{Day 50} \\
+ & Random CV & Held-out & Random CV & Held-out \\
+\midrule
+Macro-F1 & 0.688 [0.683, 0.693] & 0.630 [0.620, 0.640] & 0.718 [0.713, 0.723] & 0.668 [0.658, 0.678] \\
+\addlinespace
+Gender DIR & 0.898 & 0.987 & 0.871 & 0.847 \\
+Gender EO diff. & 0.054 & 0.048 & 0.086 & 0.133 \\
+IMD DIR & 0.343 & 0.276 & 0.358 & 0.311 \\
+IMD EO diff. & 0.338 & 0.471 & 0.272 & 0.307 \\
+Gender$\times$IMD$<$30\% EO diff. & 0.326 & 0.406 & 0.279 & 0.291 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Change in gender EO difference under gender-targeted mitigation}} \\
+Reweighing & -0.018 [-0.022, -0.014] & +0.024 [+0.000, +0.036] & -0.016 [-0.020, -0.012] & +0.029 [+0.017, +0.041] \\
+Exp.\ gradient & -0.018 [-0.022, -0.014] & +0.026 [+0.003, +0.040] & -0.030 [-0.034, -0.024] & +0.011 [+0.000, +0.022] \\
+Threshold opt. & -0.044 [-0.048, -0.027] & -0.014 [-0.022, +0.008] & -0.077 [-0.086, -0.054] & -0.059 [-0.070, -0.048] \\
+\bottomrule
+\end{tabular}}
+\end{table}

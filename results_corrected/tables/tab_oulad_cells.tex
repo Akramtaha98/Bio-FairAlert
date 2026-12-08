@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering\small
+\caption{OULAD gender$\times$deprivation cells (baseline model; 95\% student-bootstrap intervals). $n$ = students (rows), Pos = students who failed or withdrew. Among students with known IMD, the cell detected least is women with IMD $\geq$ 30\%, and women with IMD $<$ 30\% receive the most false alerts; cells with unknown IMD are small and imprecise.}
+\label{tab:oulad_cells}
+\begin{tabular}{lrrcc}
+\toprule
+Cell & $n$ & Pos & TPR & FPR \\
+\midrule
+\multicolumn{5}{l}{\emph{Held-out, day 25}} \\
+Women, IMD $\geq$ 30\% & 2,500 & 897 & 0.506 [0.473, 0.540] & 0.314 [0.291, 0.337] \\
+Women, IMD $<$ 30\% & 1,299 & 581 & 0.687 [0.649, 0.724] & 0.468 [0.431, 0.505] \\
+Women, IMD unknown & 85 & 24 & 0.375 [0.182, 0.591] & 0.148 [0.062, 0.245] \\
+Men, IMD $\geq$ 30\% & 3,653 & 1,482 & 0.571 [0.545, 0.596] & 0.288 [0.269, 0.308] \\
+Men, IMD $<$ 30\% & 1,418 & 716 & 0.711 [0.677, 0.744] & 0.422 [0.385, 0.458] \\
+Men, IMD unknown & 282 & 82 & 0.305 [0.209, 0.407] & 0.125 [0.081, 0.174] \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Held-out, day 50}} \\
+Women, IMD $\geq$ 30\% & 2,438 & 834 & 0.480 [0.446, 0.514] & 0.276 [0.253, 0.298] \\
+Women, IMD $<$ 30\% & 1,276 & 558 & 0.616 [0.576, 0.657] & 0.350 [0.315, 0.384] \\
+Women, IMD unknown & 85 & 24 & 0.333 [0.143, 0.542] & 0.115 [0.041, 0.200] \\
+Men, IMD $\geq$ 30\% & 3,537 & 1,366 & 0.542 [0.515, 0.570] & 0.149 [0.134, 0.165] \\
+Men, IMD $<$ 30\% & 1,362 & 660 & 0.624 [0.587, 0.661] & 0.225 [0.194, 0.256] \\
+Men, IMD unknown & 279 & 79 & 0.354 [0.247, 0.466] & 0.065 [0.033, 0.101] \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Repeated CV, day 75}} \\
+Women, IMD $\geq$ 30\% & 7,414 & 2,582 & 0.563 [0.544, 0.580] & 0.111 [0.104, 0.119] \\
+Women, IMD $<$ 30\% & 4,029 & 1,934 & 0.672 [0.652, 0.691] & 0.195 [0.180, 0.210] \\
+Women, IMD unknown & 265 & 64 & 0.459 [0.342, 0.581] & 0.088 [0.055, 0.123] \\
+Men, IMD $\geq$ 30\% & 9,607 & 3,796 & 0.662 [0.648, 0.677] & 0.134 [0.127, 0.142] \\
+Men, IMD $<$ 30\% & 3,859 & 1,944 & 0.754 [0.736, 0.772] & 0.212 [0.196, 0.228] \\
+Men, IMD unknown & 714 & 186 & 0.530 [0.460, 0.597] & 0.082 [0.063, 0.103] \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

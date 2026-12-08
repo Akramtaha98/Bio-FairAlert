@@ -1,0 +1,9 @@
+19:16:19 [cv C75] n=25888 students=23644 at-risk=0.406
+19:16:19   repeat 1/5
+19:16:42   repeat 2/5
+19:17:02   repeat 3/5
+19:17:19   repeat 4/5
+19:17:40   repeat 5/5
+19:17:57 bootstrap device: cpu
+19:18:16 [cv_C75] side-effect family n=36: unadjusted worse=3 better=1; Holm<.05 worse=0 better=0; BH<.05 worse=1 better=1
+19:18:17 done in 2.0 min

@@ -1,0 +1,21 @@
+19:08:53 [heldout C25] train=10574 val=5956 test=9237  at-risk: 0.448/0.487/0.409
+19:09:49 bootstrap device: cpu
+19:09:55 [heldout_C25] side-effect family n=168: unadjusted worse=4 better=31; Holm<.05 worse=0 better=5; BH<.05 worse=1 better=19
+19:09:56 [heldout_C25_fixedcap] side-effect family n=168: unadjusted worse=4 better=34; Holm<.05 worse=0 better=6; BH<.05 worse=2 better=12
+19:09:56 bootstrap device: cpu
+19:09:57 [heldout_C25_seed42] side-effect family n=168: unadjusted worse=4 better=31; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=19
+19:09:57 [heldout_C25_seed43] side-effect family n=168: unadjusted worse=10 better=11; Holm<.05 worse=0 better=0; BH<.05 worse=0 better=4
+19:09:57 [heldout_C25_seed44] side-effect family n=168: unadjusted worse=3 better=13; Holm<.05 worse=0 better=0; BH<.05 worse=0 better=2
+19:09:58 [heldout_C25_seed45] side-effect family n=168: unadjusted worse=5 better=22; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=13
+19:09:58 [heldout_C25_seed46] side-effect family n=168: unadjusted worse=11 better=8; Holm<.05 worse=0 better=0; BH<.05 worse=4 better=0
+19:09:58 [heldout C50] train=10241 val=5755 test=8977  at-risk: 0.424/0.465/0.392
+19:10:54 bootstrap device: cpu
+19:11:00 [heldout_C50] side-effect family n=168: unadjusted worse=12 better=20; Holm<.05 worse=0 better=5; BH<.05 worse=5 better=9
+19:11:01 [heldout_C50_fixedcap] side-effect family n=168: unadjusted worse=3 better=14; Holm<.05 worse=0 better=1; BH<.05 worse=1 better=4
+19:11:01 bootstrap device: cpu
+19:11:02 [heldout_C50_seed42] side-effect family n=168: unadjusted worse=13 better=22; Holm<.05 worse=0 better=0; BH<.05 worse=5 better=9
+19:11:02 [heldout_C50_seed43] side-effect family n=168: unadjusted worse=7 better=37; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=23
+19:11:02 [heldout_C50_seed44] side-effect family n=168: unadjusted worse=12 better=12; Holm<.05 worse=0 better=0; BH<.05 worse=9 better=6
+19:11:02 [heldout_C50_seed45] side-effect family n=168: unadjusted worse=12 better=18; Holm<.05 worse=0 better=0; BH<.05 worse=1 better=5
+19:11:02 [heldout_C50_seed46] side-effect family n=168: unadjusted worse=7 better=29; Holm<.05 worse=0 better=0; BH<.05 worse=6 better=13
+19:11:02 done in 2.2 min

@@ -35,7 +35,7 @@ method uses the identical model-training subset.
 
 Outputs (in --out): CSV tables, LaTeX (booktabs) tables, config.json, report.md.
 
-Example (H200 server, many CPU cores; data are tiny so GPU is NOT needed):
+Example (GPU server, many CPU cores; data are tiny so GPU is NOT needed):
     cd src && python uci697_external_validation.py --n_jobs 32
 Quick smoke test (minutes):
     cd src && python uci697_external_validation.py --out ../results/uci697_smoke --quick --n_jobs 4

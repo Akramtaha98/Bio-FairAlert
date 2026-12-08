@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command runner for the OULAD audits on the H200 (single GPU 0). Usage: bash run_oulad_h200.sh [all|heldout|cv|regen]
+# One-command runner for the OULAD audits on a single GPU (device 0). Usage: bash run_oulad_gpu.sh [all|heldout|cv|regen]
 set -euo pipefail
 STAGE="${1:-all}"
 cd "$(dirname "$0")/src"

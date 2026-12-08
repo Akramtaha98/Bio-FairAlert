@@ -117,7 +117,7 @@ Everything is archived in `results/`, so every result can be inspected **without
 > [!IMPORTANT]
 > `ThresholdOptimizer` and `ExponentiatedGradient` come from `fairlearn`. A `fairlearn` release that is newer than your `scikit-learn` supports can break their import. `oulad_audit.py` raises on such errors instead of silently skipping the method; if you see one, install a matching pair (for example upgrade `scikit-learn`, or pin an older `fairlearn`) rather than ignoring it.
 
-A one-command runner for a GPU server is provided: `bash run_oulad_h200.sh [all|heldout|cv|regen]` (only the bootstrap matrix products use the GPU; model fitting is CPU tree boosting).
+A one-command runner for a GPU server is provided: `bash run_oulad_gpu.sh [all|heldout|cv|regen]` (only the bootstrap matrix products use the GPU; model fitting is CPU tree boosting).
 
 ## OULAD held-out protocol (`oulad_audit.py`)
 
@@ -140,7 +140,7 @@ Bio-FairAlert/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── run_oulad_h200.sh                    one-command OULAD runner (held-out, CV, regeneration check)
+├── run_oulad_gpu.sh                    one-command OULAD runner (held-out, CV, regeneration check)
 ├── src/
 │   ├── config.py                        central path configuration
 │   ├── features.py                      OULAD feature engineering

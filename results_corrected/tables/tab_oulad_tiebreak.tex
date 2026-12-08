@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Tie-break sensitivity of the fixed-capacity comparison (OULAD, held-out 2014J, primary seed). Every method flags its top $k$ test rows (student--course enrolments) by its own score ($k$ = rows flagged by the baseline: 3,200 at day 25, 3,061 at day 50). Post-processed scores are discrete, so many rows tie at the cutoff score. Change in the targeted EO difference against the baseline (point estimates): row order = ties broken by row index, as in Table~\ref{tab:oulad_fixedcap}; random = median and range over 1,000 random tie-break draws applied to every method.}
+\label{tab:oulad_tiebreak}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccc}
+\toprule
+Day & Method (target) & EO of & Tied at cutoff / in budget & Row order & Random tie-break: median [range] \\
+\midrule
+25 & Threshold optimisation (gender) & Gender & 2,353 / 2,313 & +0.006 & +0.004 [+0.001, +0.007] \\
+25 & Exponentiated gradient (gender) & Gender & 5,803 / 603 & +0.097 & +0.018 [-0.001, +0.043] \\
+25 & Threshold optimisation (IMD) & IMD & 263 / 55 & -0.213 & -0.213 [-0.213, -0.213] \\
+25 & Exponentiated gradient (IMD) & IMD & 64 / 40 & -0.296 & -0.296 [-0.305, -0.291] \\
+\midrule
+50 & Threshold optimisation (gender) & Gender & 145 / 134 & -0.045 & -0.045 [-0.047, -0.043] \\
+50 & Exponentiated gradient (gender) & Gender & 3,275 / 3,128 & -0.014 & +0.004 [-0.005, +0.013] \\
+50 & Threshold optimisation (IMD) & IMD & 68 / 21 & -0.127 & -0.127 [-0.127, -0.127] \\
+50 & Exponentiated gradient (IMD) & IMD & 175 / 136 & -0.133 & -0.133 [-0.145, -0.111] \\
+\bottomrule
+\end{tabular}}
+\end{table}

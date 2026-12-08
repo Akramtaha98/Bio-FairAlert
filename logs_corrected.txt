@@ -1,0 +1,91 @@
+workers=4 device=cpu data=/Users/akramtaha/Work/Papers/MOH-BIO/code/data/oulad
+19:08:53 [heldout C25] train=10574 val=5956 test=9237  at-risk: 0.448/0.487/0.409
+19:09:49 bootstrap device: cpu
+19:09:55 [heldout_C25] side-effect family n=168: unadjusted worse=4 better=31; Holm<.05 worse=0 better=5; BH<.05 worse=1 better=19
+19:09:56 [heldout_C25_fixedcap] side-effect family n=168: unadjusted worse=4 better=34; Holm<.05 worse=0 better=6; BH<.05 worse=2 better=12
+19:09:56 bootstrap device: cpu
+19:09:57 [heldout_C25_seed42] side-effect family n=168: unadjusted worse=4 better=31; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=19
+19:09:57 [heldout_C25_seed43] side-effect family n=168: unadjusted worse=10 better=11; Holm<.05 worse=0 better=0; BH<.05 worse=0 better=4
+19:09:57 [heldout_C25_seed44] side-effect family n=168: unadjusted worse=3 better=13; Holm<.05 worse=0 better=0; BH<.05 worse=0 better=2
+19:09:58 [heldout_C25_seed45] side-effect family n=168: unadjusted worse=5 better=22; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=13
+19:09:58 [heldout_C25_seed46] side-effect family n=168: unadjusted worse=11 better=8; Holm<.05 worse=0 better=0; BH<.05 worse=4 better=0
+19:09:58 [heldout C50] train=10241 val=5755 test=8977  at-risk: 0.424/0.465/0.392
+19:10:54 bootstrap device: cpu
+19:11:00 [heldout_C50] side-effect family n=168: unadjusted worse=12 better=20; Holm<.05 worse=0 better=5; BH<.05 worse=5 better=9
+19:11:01 [heldout_C50_fixedcap] side-effect family n=168: unadjusted worse=3 better=14; Holm<.05 worse=0 better=1; BH<.05 worse=1 better=4
+19:11:01 bootstrap device: cpu
+19:11:02 [heldout_C50_seed42] side-effect family n=168: unadjusted worse=13 better=22; Holm<.05 worse=0 better=0; BH<.05 worse=5 better=9
+19:11:02 [heldout_C50_seed43] side-effect family n=168: unadjusted worse=7 better=37; Holm<.05 worse=0 better=0; BH<.05 worse=2 better=23
+19:11:02 [heldout_C50_seed44] side-effect family n=168: unadjusted worse=12 better=12; Holm<.05 worse=0 better=0; BH<.05 worse=9 better=6
+19:11:02 [heldout_C50_seed45] side-effect family n=168: unadjusted worse=12 better=18; Holm<.05 worse=0 better=0; BH<.05 worse=1 better=5
+19:11:02 [heldout_C50_seed46] side-effect family n=168: unadjusted worse=7 better=29; Holm<.05 worse=0 better=0; BH<.05 worse=6 better=13
+19:11:02 done in 2.2 min
+19:11:03 [cv C25] n=27747 students=25024 at-risk=0.446
+19:11:03   repeat 1/5
+19:11:27   repeat 2/5
+19:11:46   repeat 3/5
+19:12:05   repeat 4/5
+19:12:25   repeat 5/5
+19:12:48 bootstrap device: cpu
+19:12:53 [cv_C25] side-effect family n=36: unadjusted worse=6 better=1; Holm<.05 worse=3 better=1; BH<.05 worse=3 better=1
+19:12:53 [cv C50] n=26756 students=24304 at-risk=0.425
+19:12:53   repeat 1/5
+19:13:12   repeat 2/5
+19:13:34   repeat 3/5
+19:13:50   repeat 4/5
+19:14:11   repeat 5/5
+19:14:28 bootstrap device: cpu
+19:14:33 [cv_C50] side-effect family n=36: unadjusted worse=9 better=2; Holm<.05 worse=2 better=1; BH<.05 worse=7 better=2
+19:14:33 [cv C75] n=25888 students=23644 at-risk=0.406
+19:14:33   repeat 1/5
+19:14:56   repeat 2/5
+19:15:16   repeat 3/5
+19:15:34   repeat 4/5
+19:15:56   repeat 5/5
+19:16:13 bootstrap device: cpu
+19:16:18 [cv_C75] side-effect family n=36: unadjusted worse=6 better=3; Holm<.05 worse=3 better=2; BH<.05 worse=4 better=2
+19:16:18 done in 5.2 min
+19:16:19 [cv C75] n=25888 students=23644 at-risk=0.406
+19:16:19   repeat 1/5
+19:16:42   repeat 2/5
+19:17:02   repeat 3/5
+19:17:19   repeat 4/5
+19:17:40   repeat 5/5
+19:17:57 bootstrap device: cpu
+19:18:16 [cv_C75] side-effect family n=36: unadjusted worse=3 better=1; Holm<.05 worse=0 better=0; BH<.05 worse=1 better=1
+19:18:17 done in 2.0 min
+19:18:18 [heldout C25] train=10574 val=5956 test=9237  at-risk: 0.448/0.487/0.409
+19:18:53 bootstrap device: cpu
+19:18:55 [heldout_C25] side-effect family n=168: unadjusted worse=19 better=43; Holm<.05 worse=7 better=7; BH<.05 worse=14 better=20
+19:18:55 [heldout_C25_fixedcap] side-effect family n=168: unadjusted worse=16 better=26; Holm<.05 worse=8 better=1; BH<.05 worse=12 better=7
+19:18:55 [heldout C50] train=10241 val=5755 test=8977  at-risk: 0.424/0.465/0.392
+19:19:27 bootstrap device: cpu
+19:19:29 [heldout_C50] side-effect family n=168: unadjusted worse=14 better=26; Holm<.05 worse=4 better=2; BH<.05 worse=8 better=4
+19:19:29 [heldout_C50_fixedcap] side-effect family n=168: unadjusted worse=14 better=19; Holm<.05 worse=4 better=0; BH<.05 worse=8 better=6
+19:19:29 done in 1.2 min
+19:19:30 [heldout C25] train=10213 val=5742 test=8870  at-risk: 0.455/0.494/0.414
+19:20:05 bootstrap device: cpu
+19:20:06 [heldout_C25] side-effect family n=168: unadjusted worse=9 better=29; Holm<.05 worse=0 better=3; BH<.05 worse=0 better=11
+19:20:07 [heldout_C25_fixedcap] side-effect family n=168: unadjusted worse=7 better=20; Holm<.05 worse=0 better=0; BH<.05 worse=0 better=0
+19:20:07 [heldout C50] train=9888 val=5545 test=8613  at-risk: 0.430/0.472/0.397
+19:20:36 bootstrap device: cpu
+19:20:38 [heldout_C50] side-effect family n=168: unadjusted worse=0 better=67; Holm<.05 worse=0 better=11; BH<.05 worse=0 better=47
+19:20:38 [heldout_C50_fixedcap] side-effect family n=168: unadjusted worse=0 better=55; Holm<.05 worse=0 better=11; BH<.05 worse=0 better=35
+19:20:38 done in 1.1 min
+19:21:13 [C25] test rows=9237 baseline alert budget k=4037
+19:21:48 [C50] test rows=8977 baseline alert budget k=3128
+19:21:55 done -> ../results_corrected/oulad_tiebreak
+19:22:18 [C25 seed 42] rows=9237 students=8884 k_rows=4037 k_students=3967
+19:22:32 [C25 seed 43] rows=9237 students=8884 k_rows=3848 k_students=3794
+19:22:52 [C25 seed 44] rows=9237 students=8884 k_rows=3168 k_students=3124
+19:23:12 [C25 seed 45] rows=9237 students=8884 k_rows=3805 k_students=3745
+19:23:27 [C25 seed 46] rows=9237 students=8884 k_rows=3565 k_students=3514
+19:23:43 [C50 seed 42] rows=8977 students=8654 k_rows=3128 k_students=3050
+19:24:01 [C50 seed 43] rows=8977 students=8654 k_rows=3297 k_students=3223
+19:24:18 [C50 seed 44] rows=8977 students=8654 k_rows=3155 k_students=3079
+19:24:35 [C50 seed 45] rows=8977 students=8654 k_rows=3022 k_students=2948
+19:24:51 [C50 seed 46] rows=8977 students=8654 k_rows=3054 k_students=2983
+19:24:52 done -> ../results_corrected/oulad_fixedcap_seeds
+wrote oulad tables
+[(np.float64(0.27608633034266045), 'MISSING', '0-10\\%', np.float64(0.480084315610584), '90-100\\%'), (np.float64(0.3112065704032272), 'MISSING', '0-10\\%', np.float64(0.44735941461199963), '90-100\\%')]
+ALL DONE -> ../results_corrected

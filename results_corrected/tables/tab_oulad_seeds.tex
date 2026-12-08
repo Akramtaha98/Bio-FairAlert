@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{OULAD held-out presentation: variation of selected contrasts over five retraining seeds (42--46) with the same data split. For each, the range of the paired change against the baseline (EO difference; lower is better), the number of seeds with an increase, and the number of seeds whose own 95\% bootstrap interval excludes zero. Seed ranges show training variability only; they are not confidence intervals.}
+\label{tab:oulad_seeds}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Day 25} & \multicolumn{2}{c}{Day 50} \\
+Contrast & Range of change & Increase; excl.\ 0 & Range of change & Increase; excl.\ 0 \\
+\midrule
+\multicolumn{5}{l}{\emph{Gender-targeted, gender EO}} \\
+Reweighing & -0.004 to +0.030 & 4/5; 1/5 & -0.006 to +0.029 & 4/5; 2/5 \\
+Exp.\ gradient & +0.012 to +0.026 & 5/5; 3/5 & -0.001 to +0.018 & 3/5; 2/5 \\
+Threshold opt. & -0.014 to +0.018 & 3/5; 1/5 & -0.074 to -0.034 & 0/5; 5/5 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{IMD-targeted, IMD EO}} \\
+Reweighing & -0.317 to -0.260 & 0/5; 5/5 & -0.206 to -0.162 & 0/5; 5/5 \\
+Exp.\ gradient & -0.271 to -0.206 & 0/5; 5/5 & -0.197 to -0.129 & 0/5; 5/5 \\
+Threshold opt. & -0.349 to -0.272 & 0/5; 5/5 & -0.215 to -0.130 & 0/5; 5/5 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Holm-adverse side effects of the primary seed}} \\
+Exp.\ gradient (disability) $\to$ age-band FPR gap & -0.053 to +0.010 & 2/5; 1/5 &  &  \\
+Reweighing (gender$\times$disab.) $\to$ gender$\times$IMD FPR gap &  &  & +0.002 to +0.031 & 5/5; 0/5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

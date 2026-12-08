@@ -1,0 +1,25 @@
+19:11:03 [cv C25] n=27747 students=25024 at-risk=0.446
+19:11:03   repeat 1/5
+19:11:27   repeat 2/5
+19:11:46   repeat 3/5
+19:12:05   repeat 4/5
+19:12:25   repeat 5/5
+19:12:48 bootstrap device: cpu
+19:12:53 [cv_C25] side-effect family n=36: unadjusted worse=6 better=1; Holm<.05 worse=3 better=1; BH<.05 worse=3 better=1
+19:12:53 [cv C50] n=26756 students=24304 at-risk=0.425
+19:12:53   repeat 1/5
+19:13:12   repeat 2/5
+19:13:34   repeat 3/5
+19:13:50   repeat 4/5
+19:14:11   repeat 5/5
+19:14:28 bootstrap device: cpu
+19:14:33 [cv_C50] side-effect family n=36: unadjusted worse=9 better=2; Holm<.05 worse=2 better=1; BH<.05 worse=7 better=2
+19:14:33 [cv C75] n=25888 students=23644 at-risk=0.406
+19:14:33   repeat 1/5
+19:14:56   repeat 2/5
+19:15:16   repeat 3/5
+19:15:34   repeat 4/5
+19:15:56   repeat 5/5
+19:16:13 bootstrap device: cpu
+19:16:18 [cv_C75] side-effect family n=36: unadjusted worse=6 better=3; Holm<.05 worse=3 better=2; BH<.05 worse=4 better=2
+19:16:18 done in 5.2 min

@@ -1,0 +1,16 @@
+{
+  "cutoffs": "25",
+  "seed": 42,
+  "seeds": 1,
+  "draws": 200,
+  "B": 2000,
+  "out": "../results_corrected/oulad_fixedcap_budgets_noscores/p25_42",
+  "k": 12,
+  "eg_iter": 30,
+  "inproc": 1,
+  "cv_thr": 0,
+  "train_pres": "2013B,2013J",
+  "val_pres": "2014B",
+  "test_pres": "2014J",
+  "no_scores": 1
+}

@@ -1,0 +1,25 @@
+{
+ "COND": {
+  "A": [],
+  "B": [
+   "Gender"
+  ],
+  "C": [
+   "Scholarship holder"
+  ],
+  "D": [
+   "Gender",
+   "Scholarship holder"
+  ],
+  "E": [
+   "Gender",
+   "Age at enrollment",
+   "Scholarship holder",
+   "Educational special needs",
+   "International",
+   "Nationality"
+  ]
+ },
+ "seed": 2026,
+ "note": "threshold 0.5, 75% training subset, MI top-12 within fold"
+}

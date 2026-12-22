@@ -27,3 +27,12 @@ python fixedcap_seeds.py --cutoffs 25,50 --seeds 5 --draws 200 --out $R/oulad_fi
 python make_tables_oulad.py --res $R --out ../results_corrected/tables 2>/dev/null || true
 python make_tables_review4.py --res $R --out $R/tables
 echo "ALL DONE -> $R"
+
+# Equal-alert-budget analysis (manuscript Table 7, Supplementary Tables S11-S13)
+# python src/fixedcap_budgets.py --cutoffs 25 50 --seeds 42 43 44 45 46 --out results_corrected/oulad_fixedcap_budgets
+# python src/make_tables_budgets.py
+# Equal-budget analysis without score features (Supplementary Tables S15, S16)
+# python src/fixedcap_budgets.py --cutoffs 25,50 --seeds 5 --no_scores 1 --out results_corrected/oulad_fixedcap_budgets_noscores
+# python src/make_tables_budgets.py --res ../results_corrected/oulad_fixedcap_budgets_noscores
+
+# Review-round analyses (quota comparator, second chronological split, per-seed bootstrap, UCI-697 ablation): see run_extra_budgets.sh

@@ -32,7 +32,7 @@ def main():
     zf, zn = np.load(f"{a.full}/oof_fairness.npz"), np.load(f"{a.notiming}/oof_fairness.npz")
     cells = {"WS": (gen == 0) & (sch == 1), "MS": (gen == 1) & (sch == 1), "WN": (gen == 0) & (sch == 0), "MN": (gen == 1) & (sch == 0)}
     print({k: (int(m.sum()), int((m & (y == 1)).sum())) for k, m in cells.items()})
-    runs = [("full feature set", zf, [0, 1, 2, 3, 4], ["C0", "C1", "C2"]), ("without Debtor/Tuition", zn, [0, 1, 2], ["C0", "C1", "C2"])]
+    runs = [("full feature set", zf, [0, 1, 2, 3, 4], ["C0", "C1", "C2"]), ("without Debtor/Tuition", zn, [0, 1, 2, 3, 4], ["C0", "C1", "C2"])]
     rows = []
     for rn, z, reps, cks in runs:
         for ck in cks:
@@ -82,7 +82,7 @@ def main():
         if q in ("TPR men, no scholarship", "interaction (contrast holders - contrast non-holders)"):
             rws.append("\\addlinespace")
     tex = ("\\begin{table}[t]\n\\centering\\small\n\\caption{Detection rates (TPR) in the four gender$\\times$scholarship cells and the contrasts between them, with 95\\% student-bootstrap intervals "
-           "(full feature set: $5\\times5$ CV; restricted C0: $3\\times5$ CV without \\emph{Debtor} and \\emph{Tuition fees up to date}). The cells at the extremes were identified after inspecting the four rates, "
+           "(full feature set: $5\\times5$ CV; restricted C0: $5\\times5$ CV without \\emph{Debtor} and \\emph{Tuition fees up to date}). The cells at the extremes were identified after inspecting the four rates, "
            "so all contrasts are shown. Scholarship status, not gender, accounts for most of the difference at C0.}\n\\label{tab:uci_within}\n"
            "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lccc}\n\\toprule\n & C0, full & C0, restricted & C2, full \\\\\n\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
     open(a.tex, "w").write(tex)

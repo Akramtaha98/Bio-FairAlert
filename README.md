@@ -1,6 +1,6 @@
 <div align="center">
 
-# Bio-FairAlert
+# FairAlert
 
 ### Auditing fairness, explanations and model choice in student early-warning systems
 **Intersectional cell-level audits · multiplicity-aware inference · held-out evaluation · three public datasets**
@@ -21,7 +21,7 @@
 
 ## About
 
-Early-warning systems (EWS) that flag students at risk of failure or dropout are only as trustworthy as the audit behind them. This repository is the analysis code and archived output of the Bio-FairAlert study, an **empirical audit, not a new algorithm**. A gradient-boosting pipeline (optional mutual-information filter, optional stacking, a mitigation layer and SHAP explanations) is evaluated with repeated cross-validation, corrected paired inference, student-level bootstrap intervals and Holm / Benjamini-Hochberg control over exploratory comparisons.
+Early-warning systems (EWS) that flag students at risk of failure or dropout are only as trustworthy as the audit behind them. This repository (named Bio-FairAlert) is the analysis code and archived output of the FairAlert study, an **empirical audit, not a new algorithm**. A gradient-boosting pipeline (optional mutual-information filter, optional stacking, a mitigation layer and SHAP explanations) is evaluated with repeated cross-validation, corrected paired inference, student-level bootstrap intervals and Holm / Benjamini-Hochberg control over exploratory comparisons.
 
 Three public datasets are used. **OULAD** (32,593 enrolments; disability, deprivation band, gender) and **UCI-697** (4,424 students; gender, age, scholarship, special needs, nationality) carry protected attributes and are audited for fairness. **MOOC** has no demographics and contributes model-comparison results only.
 
@@ -40,7 +40,7 @@ Three public datasets are used. **OULAD** (32,593 enrolments; disability, depriv
 
 All intervals below are 95% student-level bootstrap or Nadeau-Bengio corrected intervals in the manuscript; see the paper and `results/` for the full tables.
 
-1. **The largest detection gap is intersectional (UCI-697).** With enrolment-time information only, 27.9% of eventual dropouts among women holding a scholarship are detected, against 70.9% among men without one. With second-semester information the figures are 50.8% and 78.7%, while the marginal gender TPR gap is only 0.046. A marginal audit does not reveal this.
+1. **Scholarship status shows the largest detection gap (UCI-697).** At enrolment the TPR gap is 0.364 for scholarship and 0.138 for gender (0.453 and 0.212 without two fields of uncertain timing); at the second semester it is 0.234 and 0.046. The data do not show that gender and scholarship compound. The lowest and highest cells are women with a scholarship (27.9% detected at enrolment) and men without one (70.9%).
 2. **Mitigation effects depend on the fairness criterion.** On UCI-697 reweighing narrows targeted error-rate gaps at almost no accuracy cost but moves the disparate-impact ratio (DIR) little at the latest checkpoint; threshold optimisation moves every criterion most, for roughly 3-5 macro-F1 points, and no targeted DIR reached 0.8.
 3. **Side effects do not transfer between datasets.** Of 405 exploratory cross-attribute comparisons on UCI-697, 10 were significantly adverse and 69 favourable without adjustment (about 10 of each expected by chance); after Holm adjustment none was adverse and 40 favourable. The two adverse results surviving BH control are one contrast: age-targeted threshold optimisation widens the gender EO difference (+0.036 at C0, +0.028 at C2). On OULAD, gender DIR worsened in all 10 splits under disability- and IMD-targeted post-processing.
 4. **Held-out OULAD evaluation changes the picture.** Training on 2013 presentations, tuning on 2014B and testing once on 2014J gave macro-F1 0.631 (day 25) and 0.663 (day 50), about 0.06 below random-split figures at the same days. Gender is near parity at day 25 (DIR 0.987) but deprivation is not (IMD DIR 0.276 at day 25 and 0.311 at day 50 with unrecorded IMD kept as a category; 0.480 and 0.447 among recorded bands). IMD-targeted mitigation cut the IMD EO difference by 0.13-0.35 (all five seeds). Gender-targeted exponentiated gradient and reweighing did not narrow the gender gap; threshold optimisation narrowed it at day 50 in 5/5 seeds under its own rule and 4/5 when every method flags the baseline's own number of enrolments, but it widened the gap at 10 and 20% alert budgets (see [Equal-alert-budget analyses](#equal-alert-budget-analyses)). Of 168 side-effect comparisons per checkpoint on the primary seed, none was adverse after Holm adjustment at either checkpoint (4 and 12 adverse unadjusted; 1 and 5 under BH). In same-day cross-validation, gender-targeted exponentiated gradient widened the IMD FPR gap after Holm at days 25, 50 and 75.
@@ -77,7 +77,7 @@ Recorded library versions are in `requirements-runs.txt`.
 
 ## Limitations
 
-- UCI-697 has no dates, so its checkpoints are retrospective information sets; a timing-sensitivity rerun (`results/uci697_notiming/`) shows the cell finding is not an artefact of two fields with undocumented recording time.
+- UCI-697 has no dates, so its checkpoints are retrospective information sets; a timing-sensitivity rerun (`results/uci697_notiming/`) shows the scholarship finding is not an artefact of two fields with undocumented recording time.
 - The OULAD held-out evaluation uses a single test presentation (2014J), two early checkpoints and one tuning presentation; a same-day random-split comparison (days 25, 50, 75) is included, but the two designs also differ in training-set size and cohort mix.
 - Bootstrap intervals are conditional on the fitted models and do not reflect retraining variability; held-out fairness intervals use one seed.
 - Side-effect comparisons are exploratory and not independent. Several cells are small (e.g. 89 scholarship-holding women who dropped out).

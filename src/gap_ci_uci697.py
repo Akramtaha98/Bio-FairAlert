@@ -40,7 +40,7 @@ def ci(d):
 def write_tex(out, path):
     runs = [("full feature set, $5\\times5$ CV", "full feature set, 5 repeats", ["TPR women+scholarship", "TPR men, no scholarship", "gap (men-no-sch minus women+sch)", "macro-F1"]),
             ("full feature set, repeats 1--3 (same folds as below)", "full feature set, repeats 0-2 (identical folds)", ["TPR women+scholarship", "TPR men, no scholarship", "gap (men-no-sch minus women+sch)", "macro-F1"]),
-            ("without Debtor and Tuition fees up to date, $3\\times5$ CV", "without Debtor/Tuition-up-to-date, 3 repeats", ["TPR women+scholarship", "TPR men, no scholarship", "gap (men-no-sch minus women+sch)", "macro-F1"]),
+            ("without Debtor and Tuition fees up to date, $5\\times5$ CV", "without Debtor/Tuition-up-to-date, 5 repeats", ["TPR women+scholarship", "TPR men, no scholarship", "gap (men-no-sch minus women+sch)", "macro-F1"]),
             ("paired change, no fields minus full (same folds)", "paired: no-timing minus full (identical folds)", ["change in TPR women+scholarship", "change in gap", "change in macro-F1"])]
     short = {"TPR women+scholarship": "TPR, women with scholarship", "TPR men, no scholarship": "TPR, men without scholarship",
              "gap (men-no-sch minus women+sch)": "Gap (men without minus women with)", "macro-F1": "Macro-F1",
@@ -58,7 +58,7 @@ def write_tex(out, path):
         rows.append("\\addlinespace")
     tex = ("\\begin{table}[t]\n\\centering\\small\n\\caption{Baseline detection rates of the two extreme gender$\\times$scholarship cells and their difference, "
            "with 95\\% student-level bootstrap intervals (all repeats of a student resampled together), and the effect of removing the two fields of undocumented recording time. "
-           "Macro-F1 is for the binary Dropout task. The full-feature and no-field runs share seed and fold assignment for repeats 1--3, so the last block is a paired comparison on identical folds.}\n"
+           "Macro-F1 is for the binary Dropout task. The full-feature and no-field runs share seed and fold assignment for all five repeats, so the last block is a paired comparison on identical folds.}\n"
            "\\label{tab:uci_gapci}\n\\resizebox{\\textwidth}{!}{\\begin{tabular}{lccc}\n\\toprule\n & C0 & C1 & C2 \\\\\n\\midrule\n"
            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
     open(path, "w").write(tex)
@@ -99,16 +99,16 @@ def main():
     for ck in CK:
         store[("full5", ck)] = gap_rows("full feature set, 5 repeats", zf, [0, 1, 2, 3, 4], ck)
         store[("full3", ck)] = gap_rows("full feature set, repeats 0-2 (identical folds)", zf, [0, 1, 2], ck)
-        store[("nt3", ck)] = gap_rows("without Debtor/Tuition-up-to-date, 3 repeats", zn, [0, 1, 2], ck)
+        store[("nt3", ck)] = gap_rows("without Debtor/Tuition-up-to-date, 5 repeats", zn, [0, 1, 2, 3, 4], ck)
         # paired effect of removing the two fields on identical folds
-        Pf, tf = store[("full3", ck)]
+        Pf, tf = store[("full5", ck)]
         Pn, tn = store[("nt3", ck)]
         for nm, d in [("change in TPR women+scholarship", tn["women_sch"] - tf["women_sch"]),
                       ("change in TPR men, no scholarship", tn["men_nosch"] - tf["men_nosch"]),
                       ("change in gap", (tn["men_nosch"] - tn["women_sch"]) - (tf["men_nosch"] - tf["women_sch"])),
                       ("change in macro-F1", macro_f1(Pn, y, W) - macro_f1(Pf, y, W))]:
             v, lo, hi = ci(d)
-            rows.append(dict(run="paired: no-timing minus full (identical folds)", checkpoint=ck, quantity=nm, value=v, lo=lo, hi=hi, repeats=3))
+            rows.append(dict(run="paired: no-timing minus full (identical folds)", checkpoint=ck, quantity=nm, value=v, lo=lo, hi=hi, repeats=5))
     out = pd.DataFrame(rows)
     out.to_csv(f"{a.out}/gap_ci.csv", index=False)
     write_tex(out, a.tex)

@@ -44,48 +44,48 @@ full feature set,C2,marginal scholarship TPR gap (non-holders - holders),0.23374
 full feature set,C2,TPR women (marginal),0.72944444,0.6995950669050217,0.7581213012337684
 full feature set,C2,TPR men (marginal),0.7751783,0.7478620409965515,0.801490418612957
 full feature set,C2,marginal gender TPR gap (men - women),0.04573387,0.005828945338726044,0.0858416825532913
-without Debtor/Tuition,C0,"TPR women, scholarship",0.112359546,0.060283686965703964,0.17143207751214473
-without Debtor/Tuition,C0,"TPR men, scholarship",0.22222222,0.12777481526136397,0.3255814015865326
-without Debtor/Tuition,C0,"TPR women, no scholarship",0.5118859,0.4797744877636433,0.5442299112677574
-without Debtor/Tuition,C0,"TPR men, no scholarship",0.70528454,0.6774189502000809,0.7332332894206047
-without Debtor/Tuition,C0,"gender contrast (men-women), scholarship holders",0.10986268,-0.0012373816221952414,0.2266244687139987
-without Debtor/Tuition,C0,"gender contrast (men-women), no scholarship",0.19339865,0.1505642667412758,0.2356014236807823
-without Debtor/Tuition,C0,interaction (contrast holders - contrast non-holders),-0.08353598,-0.20296772606670857,0.04037360213696953
-without Debtor/Tuition,C0,"scholarship effect (no-sch - sch), women",0.39952633,0.3325780488550663,0.4609360747039318
-without Debtor/Tuition,C0,"scholarship effect (no-sch - sch), men",0.48306233,0.37583527714014053,0.5825764343142509
-without Debtor/Tuition,C0,TPR scholarship holders (marginal),0.14925374,0.10144928097724915,0.20155194252729403
-without Debtor/Tuition,C0,TPR non-holders (marginal),0.6104636,0.5884552955627441,0.6326534628868102
-without Debtor/Tuition,C0,marginal scholarship TPR gap (non-holders - holders),0.4612099,0.4036553829908371,0.5140254020690918
-without Debtor/Tuition,C0,TPR women (marginal),0.4625,0.43189204931259156,0.4934687614440918
-without Debtor/Tuition,C0,TPR men (marginal),0.67427486,0.6460015431046486,0.702741926908493
-without Debtor/Tuition,C0,marginal gender TPR gap (men - women),0.21177486,0.16958635300397873,0.2530280470848083
-without Debtor/Tuition,C1,"TPR women, scholarship",0.3220974,0.23255813121795654,0.41379308700561523
-without Debtor/Tuition,C1,"TPR men, scholarship",0.45925927,0.32499998807907104,0.5947712659835815
-without Debtor/Tuition,C1,"TPR women, no scholarship",0.6920233,0.6598529532551766,0.7237376824021339
-without Debtor/Tuition,C1,"TPR men, no scholarship",0.7688008,0.7394325435161591,0.7971230328083039
-without Debtor/Tuition,C1,"gender contrast (men-women), scholarship holders",0.13716188,-0.026515867561101913,0.301171851158142
-without Debtor/Tuition,C1,"gender contrast (men-women), no scholarship",0.07677752,0.03435606360435486,0.11951412856578826
-without Debtor/Tuition,C1,interaction (contrast holders - contrast non-holders),0.060384363,-0.10712949037551879,0.2284735895693299
-without Debtor/Tuition,C1,"scholarship effect (no-sch - sch), women",0.3699259,0.27388407438993456,0.4642667278647422
-without Debtor/Tuition,C1,"scholarship effect (no-sch - sch), men",0.30954152,0.17112920433282852,0.44690592661499967
-without Debtor/Tuition,C1,TPR scholarship holders (marginal),0.3681592,0.29251399338245393,0.4444444179534912
-without Debtor/Tuition,C1,TPR non-holders (marginal),0.7311578,0.709519337117672,0.7524887561798096
-without Debtor/Tuition,C1,marginal scholarship TPR gap (non-holders - holders),0.36299857,0.2844240769743919,0.44215841591358174
-without Debtor/Tuition,C1,TPR women (marginal),0.64629626,0.6149336948990822,0.6777188181877136
-without Debtor/Tuition,C1,TPR men (marginal),0.74893016,0.7199207708239556,0.7772968828678131
-without Debtor/Tuition,C1,marginal gender TPR gap (men - women),0.10263389,0.06017250120639801,0.1452167674899101
-without Debtor/Tuition,C2,"TPR women, scholarship",0.4494382,0.3523809611797333,0.5460992455482483
-without Debtor/Tuition,C2,"TPR men, scholarship",0.60740745,0.4715447425842285,0.739130437374115
-without Debtor/Tuition,C2,"TPR women, no scholarship",0.7311146,0.6991502568125725,0.7622626319527626
-without Debtor/Tuition,C2,"TPR men, no scholarship",0.776931,0.7487485900521278,0.8040347188711167
-without Debtor/Tuition,C2,"gender contrast (men-women), scholarship holders",0.15796924,-0.008995929360389709,0.323053242266178
-without Debtor/Tuition,C2,"gender contrast (men-women), no scholarship",0.045816362,0.004626099765300752,0.08818603605031966
-without Debtor/Tuition,C2,interaction (contrast holders - contrast non-holders),0.112152874,-0.05948138386011123,0.28192831575870475
-without Debtor/Tuition,C2,"scholarship effect (no-sch - sch), women",0.2816764,0.1806425616145134,0.3827177077531813
-without Debtor/Tuition,C2,"scholarship effect (no-sch - sch), men",0.16952354,0.03565887361764908,0.30663878396153443
-without Debtor/Tuition,C2,TPR scholarship holders (marginal),0.5024876,0.42316558212041855,0.5806451439857483
-without Debtor/Tuition,C2,TPR non-holders (marginal),0.7544677,0.7332806587219238,0.7753050282597541
-without Debtor/Tuition,C2,marginal scholarship TPR gap (non-holders - holders),0.25198013,0.1710553675889969,0.33360475897788977
-without Debtor/Tuition,C2,TPR women (marginal),0.6962963,0.6647644490003586,0.7271141156554222
-without Debtor/Tuition,C2,TPR men (marginal),0.7660485,0.738227128982544,0.7930577829480171
-without Debtor/Tuition,C2,marginal gender TPR gap (men - women),0.06975222,0.028352448344230653,0.11160788387060164
+without Debtor/Tuition,C0,"TPR women, scholarship",0.12584269,0.07631511203944683,0.18160919845104218
+without Debtor/Tuition,C0,"TPR men, scholarship",0.23111112,0.13809524476528168,0.3333333134651184
+without Debtor/Tuition,C0,"TPR women, no scholarship",0.5150554,0.48390408158302306,0.5464978337287902
+without Debtor/Tuition,C0,"TPR men, no scholarship",0.7094512,0.6830312952399253,0.7360248565673828
+without Debtor/Tuition,C0,"gender contrast (men-women), scholarship holders",0.10526843,-0.0031620416790246963,0.21905264966189858
+without Debtor/Tuition,C0,"gender contrast (men-women), no scholarship",0.19439578,0.15366100072860717,0.23522112965583797
+without Debtor/Tuition,C0,interaction (contrast holders - contrast non-holders),-0.08912735,-0.2056273955851793,0.031502582877874136
+without Debtor/Tuition,C0,"scholarship effect (no-sch - sch), women",0.38921273,0.3260605163872242,0.4479963056743145
+without Debtor/Tuition,C0,"scholarship effect (no-sch - sch), men",0.4783401,0.3728025138378143,0.575249022245407
+without Debtor/Tuition,C0,TPR scholarship holders (marginal),0.16119404,0.1147058829665184,0.211429738998413
+without Debtor/Tuition,C0,TPR non-holders (marginal),0.6141414,0.5928739562630654,0.6353308200836182
+without Debtor/Tuition,C0,marginal scholarship TPR gap (non-holders - holders),0.45294738,0.3979650355875492,0.5039101213216781
+without Debtor/Tuition,C0,TPR women (marginal),0.46694446,0.43727376461029055,0.4968876838684082
+without Debtor/Tuition,C0,TPR men (marginal),0.6787447,0.6520394071936607,0.7053738057613372
+without Debtor/Tuition,C0,marginal gender TPR gap (men - women),0.21180022,0.17146205380558968,0.2519600346684456
+without Debtor/Tuition,C1,"TPR women, scholarship",0.32134834,0.2340908944606781,0.4108695387840271
+without Debtor/Tuition,C1,"TPR men, scholarship",0.48000002,0.34893617033958435,0.6105262652039528
+without Debtor/Tuition,C1,"TPR women, no scholarship",0.6909667,0.659234707057476,0.722105473279953
+without Debtor/Tuition,C1,"TPR men, no scholarship",0.7728659,0.744409866631031,0.800000011920929
+without Debtor/Tuition,C1,"gender contrast (men-women), scholarship holders",0.15865168,-0.0014707006514072416,0.3169900447130203
+without Debtor/Tuition,C1,"gender contrast (men-women), no scholarship",0.081899166,0.04049791395664215,0.12389246076345434
+without Debtor/Tuition,C1,interaction (contrast holders - contrast non-holders),0.07675251,-0.0875568687915802,0.23930118158459662
+without Debtor/Tuition,C1,"scholarship effect (no-sch - sch), women",0.3696184,0.2758712664246559,0.46103524565696713
+without Debtor/Tuition,C1,"scholarship effect (no-sch - sch), men",0.29286587,0.15935453474521638,0.42654279172420495
+without Debtor/Tuition,C1,TPR scholarship holders (marginal),0.37462685,0.3007299304008484,0.44861204847693437
+without Debtor/Tuition,C1,TPR non-holders (marginal),0.7327118,0.7114351391792297,0.7535886541008949
+without Debtor/Tuition,C1,marginal scholarship TPR gap (non-holders - holders),0.35808495,0.2818406105041504,0.43489420115947713
+without Debtor/Tuition,C1,TPR women (marginal),0.6452778,0.614244818687439,0.6761379256844521
+without Debtor/Tuition,C1,TPR men (marginal),0.75406563,0.7259360626339912,0.7812700167298317
+without Debtor/Tuition,C1,marginal gender TPR gap (men - women),0.108787835,0.06725853979587555,0.14998809695243834
+without Debtor/Tuition,C2,"TPR women, scholarship",0.43595505,0.34177155420184135,0.529415191709995
+without Debtor/Tuition,C2,"TPR men, scholarship",0.6044445,0.472222238779068,0.7318206161260603
+without Debtor/Tuition,C2,"TPR women, no scholarship",0.72773373,0.6963549256324768,0.7584252670407295
+without Debtor/Tuition,C2,"TPR men, no scholarship",0.77835375,0.7510569155216217,0.8046295031905173
+without Debtor/Tuition,C2,"gender contrast (men-women), scholarship holders",0.16848946,0.005102054029703142,0.32997189164161667
+without Debtor/Tuition,C2,"gender contrast (men-women), no scholarship",0.05062002,0.010270550847053528,0.0921867787837982
+without Debtor/Tuition,C2,interaction (contrast holders - contrast non-holders),0.11786944,-0.04812892377376556,0.28367465808987613
+without Debtor/Tuition,C2,"scholarship effect (no-sch - sch), women",0.29177868,0.1933220937848091,0.3899599924683568
+without Debtor/Tuition,C2,"scholarship effect (no-sch - sch), men",0.17390925,0.043736794590950014,0.30759105980396256
+without Debtor/Tuition,C2,TPR scholarship holders (marginal),0.49253732,0.4155038893222809,0.5683336287736892
+without Debtor/Tuition,C2,TPR non-holders (marginal),0.75353533,0.7328267693519592,0.7739838123321533
+without Debtor/Tuition,C2,marginal scholarship TPR gap (non-holders - holders),0.260998,0.182624851167202,0.3398123703896998
+without Debtor/Tuition,C2,TPR women (marginal),0.69166666,0.6610809743404389,0.7219178959727287
+without Debtor/Tuition,C2,TPR men (marginal),0.7671897,0.7403067588806153,0.7932775005698204
+without Debtor/Tuition,C2,marginal gender TPR gap (men - women),0.07552302,0.03515035212039948,0.11648317873477936

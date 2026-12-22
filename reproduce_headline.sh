@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command that regenerates the fixed-capacity headline result (manuscript Tables 8, 9 and 15; day 25 and day 50).
+# One command that regenerates the fixed-capacity headline result (day 25 and day 50; reported in the text and Supplementary Materials).
 # Usage:  OULAD_DATA_DIR=/path/to/oulad bash reproduce_headline.sh [quick]
 #   OULAD_DATA_DIR must contain studentInfo.csv, studentRegistration.csv, studentAssessment.csv, assessments.csv and
 #   courses.csv (public OULAD, https://analyse.kmi.open.ac.uk/open_dataset).
@@ -21,4 +21,4 @@ d = pd.read_csv("$OUT/oulad_fixedcap_seeds/fixedcap_seeds.csv")
 d = d[(d.cutoff == 50) & (d.method == "threshold_eo[gender]")]
 print(d[["seed", "d_own", "d_fixed_roworder", "d_fixed_randmed"]].round(3).to_string(index=False))
 P
-echo "Day-50 gender-targeted threshold optimisation: own rule vs equal capacity (compare Table 9). Outputs in $OUT"
+echo "Day-50 gender-targeted threshold optimisation: own rule vs equal capacity. Outputs in $OUT"

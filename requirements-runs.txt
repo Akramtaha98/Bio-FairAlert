@@ -1,0 +1,10 @@
+# Library versions recorded for the reported runs (requirements.txt is left unpinned). See Supplementary Table S22.
+# A) UCI-697 audit: Python 3.12.3
+#    scikit-learn==1.9.1  lightgbm==4.7.0  xgboost==3.4.1  fairlearn==0.15.0
+# B) Multi-budget, quota, second-split, per-seed bootstrap and ablation runs: Python 3.10.12 (pins below)
+# Versions were not logged for the other OULAD runs.
+scikit-learn==1.7.2
+lightgbm==4.7.0
+fairlearn==0.14.0
+numpy==2.2.6
+pandas==2.3.3

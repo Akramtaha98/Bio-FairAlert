@@ -43,7 +43,7 @@ All intervals below are 95% student-level bootstrap or Nadeau-Bengio corrected i
 1. **The largest detection gap is intersectional (UCI-697).** With enrolment-time information only, 27.9% of eventual dropouts among women holding a scholarship are detected, against 70.9% among men without one. With second-semester information the figures are 50.8% and 78.7%, while the marginal gender TPR gap is only 0.046. A marginal audit does not reveal this.
 2. **Mitigation effects depend on the fairness criterion.** On UCI-697 reweighing narrows targeted error-rate gaps at almost no accuracy cost but moves the disparate-impact ratio (DIR) little at the latest checkpoint; threshold optimisation moves every criterion most, for roughly 3-5 macro-F1 points, and no targeted DIR reached 0.8.
 3. **Side effects do not transfer between datasets.** Of 405 exploratory cross-attribute comparisons on UCI-697, 10 were significantly adverse and 69 favourable without adjustment (about 10 of each expected by chance); after Holm adjustment none was adverse and 40 favourable. The two adverse results surviving BH control are one contrast: age-targeted threshold optimisation widens the gender EO difference (+0.036 at C0, +0.028 at C2). On OULAD, gender DIR worsened in all 10 splits under disability- and IMD-targeted post-processing.
-4. **Held-out OULAD evaluation changes the picture.** Training on 2013 presentations, tuning on 2014B and testing once on 2014J gave macro-F1 0.631 (day 25) and 0.663 (day 50), about 0.06 below random-split figures at the same days. Gender is near parity at day 25 (DIR 0.987) but deprivation is not (IMD DIR 0.276 at day 25 and 0.311 at day 50 with unrecorded IMD kept as a category; 0.480 and 0.447 among recorded bands). IMD-targeted mitigation cut the IMD EO difference by 0.13-0.35 (all five seeds). Gender-targeted exponentiated gradient and reweighing did not narrow the gender gap; threshold optimisation narrowed it at day 50 in 5/5 seeds under its own rule and 4/5 under equal alert capacity. Of 168 side-effect comparisons per checkpoint on the primary seed, none was adverse after Holm adjustment at either checkpoint (4 and 12 adverse unadjusted; 1 and 5 under BH). In same-day cross-validation, gender-targeted exponentiated gradient widened the IMD FPR gap after Holm at days 25, 50 and 75.
+4. **Held-out OULAD evaluation changes the picture.** Training on 2013 presentations, tuning on 2014B and testing once on 2014J gave macro-F1 0.631 (day 25) and 0.663 (day 50), about 0.06 below random-split figures at the same days. Gender is near parity at day 25 (DIR 0.987) but deprivation is not (IMD DIR 0.276 at day 25 and 0.311 at day 50 with unrecorded IMD kept as a category; 0.480 and 0.447 among recorded bands). IMD-targeted mitigation cut the IMD EO difference by 0.13-0.35 (all five seeds). Gender-targeted exponentiated gradient and reweighing did not narrow the gender gap; threshold optimisation narrowed it at day 50 in 5/5 seeds under its own rule and 4/5 when every method flags the baseline's own number of enrolments, but it widened the gap at 10 and 20% alert budgets (see [Equal-alert-budget analyses](#equal-alert-budget-analyses)). Of 168 side-effect comparisons per checkpoint on the primary seed, none was adverse after Holm adjustment at either checkpoint (4 and 12 adverse unadjusted; 1 and 5 under BH). In same-day cross-validation, gender-targeted exponentiated gradient widened the IMD FPR gap after Holm at days 25, 50 and 75.
 5. **Common gender-targeted comparison.** Under the same repeated-CV protocol, gender-targeted post-processing improves gender error-rate gaps on both OULAD (day 75) and UCI-697, most for threshold optimisation (OULAD EO change -0.072 for 0.022 macro-F1). Magnitudes are not comparable across datasets; method ordering is.
 6. **Stacking and the MI filter are not reliable gains.** A stack never significantly beat its best single learner at a fixed threshold, and was significantly worse on OULAD at every checkpoint; the MI filter lowered UCI-697 macro-F1 by 0.004 to 0.027.
 7. **Explanations are stable.** Global SHAP rankings were stable under resampling and passed a median-replacement deletion test; they describe learned association, not causes.
@@ -61,6 +61,19 @@ analysis (`tiebreak_fixedcap.py`) and the five-seed analysis with students count
 gender-targeted threshold-optimisation comparison (own rule vs equal alert capacity). Tables are built by `src/make_tables_review4.py`.
 Tested library versions: Python 3.10 with scikit-learn 1.7.2, LightGBM 4.7.0, Fairlearn 0.14.0 (five-seed analysis); Python 3.13 with
 scikit-learn 1.9.1, LightGBM 4.7.0, Fairlearn 0.15.0 (tie-break analysis). Seed-42 estimates agree to three decimals.
+
+## Equal-alert-budget analyses
+
+`bash run_extra_budgets.sh` (set `OULAD_DATA_DIR`) runs the budgets 10/20/30/40% and baseline k with and without score features, the quota comparator, the second chronological split (train 2013B, tune 2013J, test 2014B; retrospective), the per-seed bootstrap and the UCI-697 protected-attribute ablation.
+
+| Result | Script | Output |
+|---|---|---|
+| Fixed budgets and quota comparator | `src/fixedcap_budgets.py`, `src/make_review_tables.py` | `results_corrected/oulad_fixedcap_budgets*`, `table_quota.csv` |
+| Second chronological split | `src/fixedcap_budgets.py --train_pres 2013B --val_pres 2013J --test_pres 2014B` | `results_corrected/oulad_fixedcap_budgets_split2`, `table_split2.csv` |
+| Bootstrap for every seed | same, one seed per call | `results_corrected/oulad_fixedcap_budgets_seedboot` |
+| UCI-697 ablation | `src/uci_attr_ablation.py` | `results/uci697_ablation` |
+
+Recorded library versions are in `requirements-runs.txt`.
 
 ## Limitations
 
